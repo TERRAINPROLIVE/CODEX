@@ -214,8 +214,8 @@ body::before {
 .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border-strong) 20%, var(--border-strong) 80%, transparent); }
 
 .input-field {
-    background: rgba(255,255,255,0.025);
-    border: 1px solid var(--border-strong);
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.07);
     border-radius: 12px;
     color: var(--text);
     padding-top: 15px;
@@ -226,17 +226,107 @@ body::before {
     font-family: 'Manrope', sans-serif;
     font-size: 14.5px;
     letter-spacing: -0.005em;
-    transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+    transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
     backdrop-filter: blur(10px);
 }
 .input-field.pl-11,
 .pl-11.input-field { padding-left: 2.75rem; }
-.input-field::placeholder { color: var(--text-faint); }
+.input-field::placeholder { color: rgba(255, 255, 255, 0.42); font-weight: 500; }
 .input-field:focus {
     outline: none;
-    border-color: rgba(252,213,53,0.55);
-    background: rgba(240,185,11,0.04);
+    border-color: rgba(252,213,53,0.45);
+    background: rgba(0, 0, 0, 0.35);
     box-shadow: 0 0 0 4px rgba(240,185,11,0.08);
+}
+
+/* ====== Premium segmented control (Access type, MPa, etc.) ====== */
+.bedrock-segmented {
+    display: inline-flex;
+    background: rgba(0, 0, 0, 0.32);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 3px;
+    border-radius: 11px;
+    gap: 2px;
+    width: 100%;
+}
+.bedrock-segment {
+    flex: 1;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: 'Manrope', sans-serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition:
+        background 220ms cubic-bezier(0.16, 1, 0.3, 1),
+        color 180ms ease,
+        box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    white-space: nowrap;
+}
+.bedrock-segment:hover { color: var(--text); }
+.bedrock-segment.active {
+    background: linear-gradient(180deg, #FCD535 0%, #F0B90B 100%);
+    color: #0A0A0B;
+    font-weight: 700;
+    box-shadow:
+        0 1px 0 rgba(255,255,255,0.35) inset,
+        0 -1px 0 rgba(0,0,0,0.15) inset,
+        0 4px 12px -2px rgba(240,185,11,0.45),
+        0 0 0 1px rgba(252,213,53,0.4);
+}
+/* Wrap mode for long option lists (Mesh, Finish, etc.) */
+.bedrock-segmented.wrap { flex-wrap: wrap; }
+.bedrock-segmented.wrap .bedrock-segment { flex: 0 0 auto; }
+
+/* ====== Premium toggle switch (dark track, glowing gold knob when on) ====== */
+.bedrock-toggle {
+    position: relative;
+    width: 46px;
+    height: 26px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.40);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition:
+        background 280ms cubic-bezier(0.16, 1, 0.3, 1),
+        border-color 280ms cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+.bedrock-toggle:hover { border-color: rgba(255,255,255,0.14); }
+.bedrock-toggle.on {
+    background: rgba(240, 185, 11, 0.07);
+    border-color: rgba(252, 213, 53, 0.30);
+    box-shadow: inset 0 0 12px rgba(240,185,11,0.10);
+}
+.bedrock-toggle-knob {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #6A6A74 0%, #3A3A42 100%);
+    box-shadow:
+        0 1px 0 rgba(255,255,255,0.10) inset,
+        0 2px 4px rgba(0,0,0,0.5);
+    transition:
+        left 280ms cubic-bezier(0.16, 1, 0.3, 1),
+        background 280ms cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.bedrock-toggle.on .bedrock-toggle-knob {
+    left: 22px;
+    background: linear-gradient(180deg, #FFE074 0%, #F0B90B 100%);
+    box-shadow:
+        0 1px 0 rgba(255,255,255,0.45) inset,
+        0 -1px 0 rgba(0,0,0,0.15) inset,
+        0 0 12px rgba(240,185,11,0.65),
+        0 0 0 1px rgba(252,213,53,0.35);
 }
 
 /* Glowing accent */

@@ -185,7 +185,7 @@ function Step1({ client, setClient, categories, toggleCategory, jobTypes, toggle
                   </div>
                   <div>
                     <div className="font-display font-semibold text-[15px]">{cat.label}</div>
-                    <div className="text-[11.5px]" style={{ color: "var(--text-faint)" }}>{cat.tagline}</div>
+                    <div className="text-[12px] font-medium" style={{ color: "rgba(255,255,255,0.55)" }}>{cat.tagline}</div>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
@@ -305,7 +305,7 @@ function QField({ q, value, onChange }) {
   if (q.type === "number" || q.type === "text") {
     return (
       <div>
-        <label className="text-[11.5px] font-mono uppercase tracking-wider mb-1.5 block" style={{ color: "var(--text-faint)" }}>
+        <label className="text-[11px] font-mono uppercase tracking-[0.16em] font-semibold mb-1.5 block" style={{ color: "rgba(255,255,255,0.55)" }}>
           {q.label}
         </label>
         <input
@@ -319,24 +319,22 @@ function QField({ q, value, onChange }) {
     );
   }
   if (q.type === "select") {
+    // Use compact segmented control for short option lists, wrapped for long ones
+    const wrap = q.options.length > 4 || q.options.some((o) => o.length > 10);
     return (
       <div>
-        <label className="text-[11.5px] font-mono uppercase tracking-wider mb-1.5 block" style={{ color: "var(--text-faint)" }}>
+        <label className="text-[11px] font-mono uppercase tracking-[0.16em] font-semibold mb-1.5 block" style={{ color: "rgba(255,255,255,0.55)" }}>
           {q.label}
         </label>
-        <div className="flex flex-wrap gap-1.5">
+        <div className={`bedrock-segmented ${wrap ? "wrap" : ""}`}>
           {q.options.map((opt) => {
             const active = value === opt;
             return (
               <button
                 key={opt}
+                type="button"
                 onClick={() => onChange(opt)}
-                className={`px-3 py-1.5 rounded-lg text-[12px] font-medium transition-all`}
-                style={{
-                  background: active ? "rgba(240,185,11,0.12)" : "var(--surface)",
-                  color: active ? "var(--gold-bright)" : "var(--text)",
-                  border: `1px solid ${active ? "rgba(240,185,11,0.4)" : "var(--border)"}`,
-                }}
+                className={`bedrock-segment ${active ? "active" : ""}`}
               >
                 {opt}
               </button>
@@ -350,19 +348,18 @@ function QField({ q, value, onChange }) {
     const on = !!value;
     return (
       <div
-        className="flex items-center justify-between py-2 px-3 rounded-lg"
-        style={{ background: "var(--surface)", border: "1px solid var(--border)" }}
+        className="flex items-center justify-between py-2.5 px-3.5 rounded-lg"
+        style={{ background: "rgba(0,0,0,0.20)", border: "1px solid rgba(255,255,255,0.05)" }}
       >
-        <span className="text-[13px] font-medium">{q.label}</span>
+        <span className="text-[13px] font-medium" style={{ color: "var(--text)" }}>{q.label}</span>
         <button
+          type="button"
           onClick={() => onChange(!on)}
-          className="relative w-11 h-6 rounded-full transition-colors"
-          style={{ background: on ? "var(--gold)" : "var(--surface-3)" }}
+          className={`bedrock-toggle ${on ? "on" : ""}`}
+          aria-pressed={on}
+          aria-label={q.label}
         >
-          <span
-            className="absolute top-0.5 w-5 h-5 rounded-full bg-white transition-all"
-            style={{ left: on ? "22px" : "2px" }}
-          />
+          <span className="bedrock-toggle-knob" />
         </button>
       </div>
     );
@@ -666,8 +663,8 @@ function Step5({ quote, client, jobTypes, onDone }) {
 /* ---------------- Utilities & primitives ---------------- */
 function SectionLabel({ children }) {
   return (
-    <div className="text-[10.5px] font-mono uppercase tracking-wider font-semibold mb-2.5"
-         style={{ color: "var(--text-faint)" }}>
+    <div className="text-[10.5px] font-mono uppercase tracking-[0.18em] font-semibold mb-2.5"
+         style={{ color: "var(--text-muted)" }}>
       {children}
     </div>
   );
