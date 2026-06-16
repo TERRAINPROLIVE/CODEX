@@ -528,6 +528,26 @@ textarea.input-field { resize: vertical; }
     .subgrade-stagger { transition: none; }
 }
 
+/* Generic smooth collapsible — uses CSS grid 0fr → 1fr trick */
+.collapse-grid {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 380ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.collapse-grid.open { grid-template-rows: 1fr; }
+.collapse-grid > .inner { overflow: hidden; min-height: 0; }
+.collapse-grid > .inner > * {
+    opacity: 0;
+    transform: translateY(-4px);
+    transition:
+        opacity 320ms cubic-bezier(0.16, 1, 0.3, 1) 60ms,
+        transform 320ms cubic-bezier(0.16, 1, 0.3, 1) 60ms;
+}
+.collapse-grid.open > .inner > * {
+    opacity: 1;
+    transform: translateY(0);
+}
+
 /* ====== Mobile fluidity ====== */
 
 /* Haptic-like nav button scale-down on press */

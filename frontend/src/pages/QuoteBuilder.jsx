@@ -596,35 +596,52 @@ function Step5({ quote, client, jobTypes, onDone }) {
         <p className="text-[13px]" style={{ color: "var(--text-muted)" }}>{labels}</p>
       </div>
 
-      <SectionLabel>Inclusions</SectionLabel>
-      <div className="bedrock-card p-4 space-y-2">
-        {["All labour and materials", "Machine hire and float", "Spoil disposal and tip fees", "Site cleanup at completion", "Australian Standards finish"].map((l) => (
-          <div key={l} className="flex items-center gap-2 text-[13px]" style={{ color: "var(--text)" }}>
-            <CheckIcon size={14} style={{ color: "var(--green)" }} /> {l}
-          </div>
-        ))}
-      </div>
+      <CollapsibleScopeList
+        kind="inclusions"
+        items={["All labour and materials", "Machine hire and float", "Spoil disposal and tip fees", "Site cleanup at completion", "Australian Standards finish"]}
+      />
 
-      <SectionLabel>Exclusions</SectionLabel>
-      <div className="bedrock-card p-4 space-y-2">
-        {["Engineering / permits (unless quoted)", "Service relocation", "Rock breaking beyond 200mm"].map((l) => (
-          <div key={l} className="flex items-center gap-2 text-[13px]" style={{ color: "var(--text-muted)" }}>
-            <X size={14} style={{ color: "var(--red)" }} /> {l}
-          </div>
-        ))}
-      </div>
+      <CollapsibleScopeList
+        kind="exclusions"
+        items={["Engineering / permits (unless quoted)", "Service relocation", "Rock breaking beyond 200mm"]}
+      />
 
-      <div className="bedrock-card p-5"
-           style={{ background: "linear-gradient(135deg, rgba(240,185,11,0.08), transparent)" }}>
-        <div className="flex items-baseline justify-between mb-2">
-          <span className="text-[12px] font-mono uppercase tracking-wider" style={{ color: "var(--text-faint)" }}>Total Price</span>
-          <span className="font-mono font-bold text-[28px]" style={{ color: "var(--gold-bright)" }}>
-            <CountUp value={quote.total} prefix="$" duration={1100} />
+      {/* TOTAL PRICE — HIGH-IMPACT HERO BLOCK */}
+      <div
+        className="relative rounded-2xl p-5 overflow-hidden top-hairline"
+        style={{
+          background:
+            "radial-gradient(140% 100% at 100% 0%, rgba(240,185,11,0.18), transparent 55%), linear-gradient(180deg, rgba(240,185,11,0.06) 0%, rgba(0,0,0,0.25) 100%)",
+          border: "1px solid rgba(252,213,53,0.30)",
+          boxShadow: "0 0 40px -16px rgba(240,185,11,0.45)",
+        }}
+        data-testid="qb-total-card"
+      >
+        <div className="flex items-center justify-between mb-1">
+          <span className="text-[10.5px] font-mono uppercase tracking-[0.22em] font-semibold" style={{ color: "rgba(255,255,255,0.55)" }}>
+            Total Price
           </span>
+          <span className="tag-pill tag-gold">INC. GST</span>
         </div>
-        <div className="flex items-center justify-between text-[12.5px]" style={{ color: "var(--text-muted)" }}>
-          <span>Deposit (20%)</span>
-          <span className="font-mono font-semibold" style={{ color: "var(--text)" }}>{fmt(quote.total * 0.2)}</span>
+        <div
+          className="font-mono font-bold leading-[1] mt-1.5"
+          style={{
+            fontSize: "44px",
+            color: "var(--gold-bright)",
+            textShadow: "0 0 24px rgba(240,185,11,0.35)",
+            letterSpacing: "-0.02em",
+          }}
+          data-testid="qb-total"
+        >
+          <CountUp value={quote.total} prefix="$" duration={1200} />
+        </div>
+        <div className="flex items-center justify-between mt-4 pt-3.5" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+          <span className="text-[12.5px] font-medium" style={{ color: "rgba(255,255,255,0.65)" }}>
+            Deposit <span className="font-mono text-[10.5px]" style={{ color: "rgba(255,255,255,0.40)" }}>(20%)</span>
+          </span>
+          <span className="font-mono font-semibold text-[18px]" style={{ color: "var(--text)" }}>
+            <CountUp value={quote.total * 0.2} prefix="$" duration={1200} />
+          </span>
         </div>
       </div>
 
@@ -656,6 +673,82 @@ function Step5({ quote, client, jobTypes, onDone }) {
           </button>
         </div>
       )}
+    </div>
+  );
+}
+
+/* ---------------- Collapsible scope list (Inclusions / Exclusions) ---------------- */
+function CollapsibleScopeList({ kind, items }) {
+  const [open, setOpen] = useState(false);
+  const isInc = kind === "inclusions";
+  const label = isInc ? "Inclusions" : "Exclusions";
+  const Icon = isInc ? CheckIcon : X;
+  const accent = isInc ? "var(--green)" : "var(--red)";
+  const accentBg = isInc ? "rgba(20,204,140,0.10)" : "rgba(246,70,93,0.10)";
+  const accentBorder = isInc ? "rgba(20,204,140,0.30)" : "rgba(246,70,93,0.30)";
+
+  return (
+    <div
+      className="bedrock-card overflow-hidden"
+      data-testid={`qb-scope-${kind}`}
+    >
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        className="press-row w-full flex items-center justify-between px-4 py-3.5 text-left"
+      >
+        <div className="flex items-center gap-3">
+          <div
+            className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
+            style={{ background: accentBg, border: `1px solid ${accentBorder}` }}
+          >
+            <Icon size={16} style={{ color: accent }} strokeWidth={2.5} />
+          </div>
+          <div>
+            <div className="text-[14.5px] font-semibold leading-tight" style={{ color: "var(--text)" }}>
+              {label}
+            </div>
+            <div className="text-[11.5px] mt-0.5 font-mono tracking-[0.04em]" style={{ color: "rgba(255,255,255,0.55)" }}>
+              {items.length} {items.length === 1 ? "item" : "items"}
+            </div>
+          </div>
+        </div>
+        <ChevronDown
+          size={17}
+          style={{
+            color: "rgba(255,255,255,0.40)",
+            transform: open ? "rotate(180deg)" : "rotate(0deg)",
+            transition: "transform 320ms cubic-bezier(0.16, 1, 0.3, 1)",
+          }}
+        />
+      </button>
+
+      <div className={`collapse-grid ${open ? "open" : ""}`}>
+        <div className="inner">
+          <div
+            className="px-4 pt-1 pb-4 space-y-2.5"
+            style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}
+          >
+            <div className="h-1" />
+            {items.map((l) => (
+              <div
+                key={l}
+                className="flex items-start gap-2.5 text-[13px]"
+                style={{ color: isInc ? "var(--text)" : "rgba(255,255,255,0.72)" }}
+              >
+                <span
+                  className="mt-0.5 w-4 h-4 rounded-full flex items-center justify-center shrink-0"
+                  style={{ background: accentBg, border: `1px solid ${accentBorder}` }}
+                >
+                  <Icon size={10} style={{ color: accent }} strokeWidth={3} />
+                </span>
+                <span className="leading-snug">{l}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
