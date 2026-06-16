@@ -1,0 +1,287 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    /* BEDROCK palette */
+    --bg: #0A0A0B;
+    --surface: #111114;
+    --surface-2: #16161A;
+    --surface-3: #1C1C21;
+    --border: #232329;
+    --border-soft: #1A1A1F;
+    --gold: #F0B90B;
+    --gold-bright: #FCD535;
+    --gold-dim: #9C7A0A;
+    --gold-glow: rgba(240, 185, 11, 0.15);
+    --text: #FFFFFF;
+    --text-muted: #8B8B92;
+    --text-faint: #5A5A62;
+    --green: #0ECB81;
+    --red: #F6465D;
+    --amber: #FAB23E;
+
+    --background: 240 6% 4%;
+    --foreground: 0 0% 100%;
+    --card: 240 8% 7%;
+    --card-foreground: 0 0% 100%;
+    --popover: 240 8% 7%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 45 94% 49%;
+    --primary-foreground: 240 10% 4%;
+    --secondary: 240 5% 12%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 240 5% 12%;
+    --muted-foreground: 240 4% 56%;
+    --accent: 45 94% 49%;
+    --accent-foreground: 240 10% 4%;
+    --destructive: 350 92% 62%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 7% 15%;
+    --input: 240 7% 15%;
+    --ring: 45 94% 49%;
+    --radius: 0.875rem;
+}
+
+* {
+    border-color: var(--border);
+}
+
+html, body, #root {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: 'Manrope', system-ui, sans-serif;
+    overflow-x: hidden;
+}
+
+body {
+    background:
+        radial-gradient(1200px 600px at 100% -10%, rgba(240,185,11,0.06), transparent 60%),
+        radial-gradient(900px 500px at -10% 100%, rgba(240,185,11,0.04), transparent 60%),
+        var(--bg);
+}
+
+/* Grain texture overlay */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: 0.5;
+    mix-blend-mode: overlay;
+}
+
+.font-display { font-family: 'Sora', sans-serif; letter-spacing: -0.02em; }
+.font-body { font-family: 'Manrope', sans-serif; }
+.font-mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+::selection { background: var(--gold); color: #000; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--surface-3); }
+
+/* Reusable utilities */
+.bedrock-card {
+    background: linear-gradient(180deg, var(--surface-2) 0%, var(--surface) 100%);
+    border: 1px solid var(--border-soft);
+    border-radius: 16px;
+    position: relative;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.bedrock-card:hover { border-color: var(--border); }
+
+.bedrock-card-elev {
+    background: var(--surface-3);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.gold-btn {
+    background: linear-gradient(180deg, #FCD535 0%, #F0B90B 100%);
+    color: #0A0A0B;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    box-shadow: 0 0 0 1px rgba(252, 213, 53, 0.4), 0 8px 24px -8px rgba(240, 185, 11, 0.5);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+.gold-btn:hover { filter: brightness(1.05); transform: translateY(-1px); }
+.gold-btn:active { transform: translateY(0); filter: brightness(0.95); }
+
+.ghost-btn {
+    background: var(--surface-3);
+    color: var(--text);
+    border: 1px solid var(--border);
+    transition: all 0.15s ease;
+}
+.ghost-btn:hover { border-color: var(--gold-dim); color: var(--gold-bright); }
+
+.tag-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-family: 'JetBrains Mono', monospace;
+}
+.tag-gold { background: rgba(240,185,11,0.12); color: var(--gold-bright); border: 1px solid rgba(240,185,11,0.25); }
+.tag-green { background: rgba(14,203,129,0.10); color: var(--green); border: 1px solid rgba(14,203,129,0.22); }
+.tag-red { background: rgba(246,70,93,0.10); color: var(--red); border: 1px solid rgba(246,70,93,0.22); }
+.tag-amber { background: rgba(250,178,62,0.10); color: var(--amber); border: 1px solid rgba(250,178,62,0.22); }
+.tag-mute { background: var(--surface-3); color: var(--text-muted); border: 1px solid var(--border); }
+
+.divider { height: 1px; background: var(--border-soft); }
+
+.input-field {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    padding-top: 14px;
+    padding-right: 16px;
+    padding-bottom: 14px;
+    padding-left: 16px;
+    width: 100%;
+    font-family: 'Manrope', sans-serif;
+    font-size: 15px;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+.input-field.pl-11,
+.pl-11.input-field { padding-left: 2.75rem; }
+.input-field::placeholder { color: var(--text-faint); }
+.input-field:focus {
+    outline: none;
+    border-color: var(--gold);
+    background: var(--surface-2);
+}
+
+/* Glowing accent */
+.gold-glow { box-shadow: 0 0 30px -5px rgba(240,185,11,0.35); }
+
+/* Hairline accent on top of cards */
+.top-hairline::before {
+    content: '';
+    position: absolute;
+    inset: 0 16px auto 16px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0.4;
+}
+
+/* Number ticker fade in */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.anim-fade-up { animation: fadeUp 0.4s ease forwards; }
+
+/* Pulse */
+@keyframes pulseDot {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 currentColor; }
+    50% { opacity: 0.6; box-shadow: 0 0 0 4px transparent; }
+}
+.pulse-dot { animation: pulseDot 2s ease-in-out infinite; }
+
+/* Hide app scrollbar on mobile, keep functional */
+.mobile-shell {
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100vh;
+    position: relative;
+    background:
+        radial-gradient(800px 400px at 50% -10%, rgba(240,185,11,0.05), transparent 60%),
+        var(--bg);
+    border-left: 1px solid var(--border-soft);
+    border-right: 1px solid var(--border-soft);
+}
+
+@media (max-width: 480px) {
+    .mobile-shell { border: none; }
+}
+
+/* Floating Action Button */
+.fab {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 60px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #FCD535 0%, #F0B90B 100%);
+    color: #0A0A0B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px rgba(240,185,11,0.35), 0 10px 30px -10px rgba(240,185,11,0.6);
+    transition: transform 0.15s ease;
+    cursor: pointer;
+}
+.fab:hover { transform: translateX(-50%) translateY(-2px); }
+.fab:active { transform: translateX(-50%) translateY(0) scale(0.96); }
+
+/* Step indicator */
+.step-bar {
+    height: 3px;
+    border-radius: 2px;
+    background: var(--surface-3);
+    overflow: hidden;
+}
+.step-bar > span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--gold-bright), var(--gold));
+    transition: width 0.4s ease;
+}
+
+/* Checkbox-like selection card */
+.select-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 14px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    position: relative;
+}
+.select-card:hover { border-color: var(--gold-dim); }
+.select-card.active {
+    border-color: var(--gold);
+    background: linear-gradient(180deg, rgba(240,185,11,0.08) 0%, var(--surface-2) 100%);
+}
+.select-card.active::after {
+    content: '';
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--gold-bright);
+    box-shadow: 0 0 8px var(--gold);
+}
+
+/* Spinner */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 1s linear infinite; }
+
+/* SVG icon stroke uniform */
+.lucide { stroke-width: 1.75; }
+
+/* Make sure content sits above the grain overlay */
+#root { position: relative; z-index: 2; }
