@@ -196,6 +196,39 @@ body::before {
 }
 .pulse-dot { animation: pulseDot 2s ease-in-out infinite; }
 
+/* Ticker marquee */
+@keyframes tickerScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+.ticker-track {
+    animation: tickerScroll 38s linear infinite;
+    will-change: transform;
+}
+
+/* Staggered card reveals on dashboard */
+@keyframes revealUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+    opacity: 0;
+    animation: revealUp 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+.reveal-1 { animation-delay: 40ms; }
+.reveal-2 { animation-delay: 100ms; }
+.reveal-3 { animation-delay: 160ms; }
+.reveal-4 { animation-delay: 220ms; }
+.reveal-5 { animation-delay: 280ms; }
+.reveal-6 { animation-delay: 340ms; }
+.reveal-7 { animation-delay: 400ms; }
+.reveal-8 { animation-delay: 460ms; }
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal, .ticker-track, .pulse-dot { animation: none; }
+    .reveal { opacity: 1; transform: none; }
+}
+
 /* Hide app scrollbar on mobile, keep functional */
 .mobile-shell {
     max-width: 480px;

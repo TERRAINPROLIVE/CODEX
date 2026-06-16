@@ -8,6 +8,7 @@ import {
   Wrench, Boxes, Landmark, Check as CheckIcon
 } from "lucide-react";
 import { TRADE_CATEGORIES, JOB_QUESTIONS } from "@/data/jobTypes";
+import { CountUp } from "@/components/CountUp";
 
 const STEPS = ["Client & Scope", "Site Measurements", "Subgrade AI", "AI Quote", "Send Quote"];
 const ICONS = { Trees, Square, Mountain };
@@ -522,7 +523,7 @@ function Step4({ quote }) {
           </span>
         </div>
         <div className="font-display font-bold text-[36px] leading-none font-mono mt-1" data-testid="qb-total">
-          {fmt(quote.total)}
+          <CountUp value={quote.total} prefix="$" duration={1400} />
         </div>
         <div className="text-[12px] mt-1" style={{ color: "var(--text-muted)" }}>
           Inc. GST · Margin protected at <span style={{ color: "var(--gold-bright)" }}>{quote.marginPct}%</span>
@@ -620,7 +621,9 @@ function Step5({ quote, client, jobTypes, onDone }) {
            style={{ background: "linear-gradient(135deg, rgba(240,185,11,0.08), transparent)" }}>
         <div className="flex items-baseline justify-between mb-2">
           <span className="text-[12px] font-mono uppercase tracking-wider" style={{ color: "var(--text-faint)" }}>Total Price</span>
-          <span className="font-mono font-bold text-[28px]" style={{ color: "var(--gold-bright)" }}>{fmt(quote.total)}</span>
+          <span className="font-mono font-bold text-[28px]" style={{ color: "var(--gold-bright)" }}>
+            <CountUp value={quote.total} prefix="$" duration={1100} />
+          </span>
         </div>
         <div className="flex items-center justify-between text-[12.5px]" style={{ color: "var(--text-muted)" }}>
           <span>Deposit (20%)</span>
