@@ -6,7 +6,6 @@ import {
   Send, Clock, CheckCircle2, FileEdit, ChevronRight, TrendingUp
 } from "lucide-react";
 import { Logo } from "@/components/Logo";
-import TerminalBar from "@/components/TerminalBar";
 import { CountUp } from "@/components/CountUp";
 import { USER, SNAPSHOT, PIPELINE, RECENT_ACTIVITY, DASHBOARD_RISKS } from "@/data/mockData";
 
@@ -129,7 +128,7 @@ export default function Dashboard() {
       </header>
 
       {/* GREETING + alert */}
-      <div className="mb-4 reveal reveal-1">
+      <div className="mb-5 reveal reveal-1">
         <div className="text-[12.5px] font-mono tracking-wider uppercase" style={{ color: "var(--text-faint)" }}>
           Good morning
         </div>
@@ -146,11 +145,8 @@ export default function Dashboard() {
         </div>
       </div>
 
-      {/* LIVE TERMINAL BAR */}
-      <div className="reveal reveal-2"><TerminalBar /></div>
-
       {/* SEARCH */}
-      <div className="relative mb-6 reveal reveal-3" data-testid="search-wrap">
+      <div className="relative mb-6 reveal reveal-2" data-testid="search-wrap">
         <Search
           className="lucide absolute left-4 top-1/2 -translate-y-1/2"
           size={17}
@@ -167,7 +163,7 @@ export default function Dashboard() {
       <button
         data-testid="new-quote-btn"
         onClick={() => navigate("/new-quote")}
-        className="gold-btn w-full rounded-2xl px-5 py-5 mb-5 flex items-center justify-between gold-glow reveal reveal-4"
+        className="gold-btn w-full rounded-2xl px-5 py-5 mb-5 flex items-center justify-between gold-glow reveal reveal-3"
       >
         <div className="text-left">
           <div className="font-display font-bold text-[20px] leading-tight">New Quote</div>
@@ -182,7 +178,7 @@ export default function Dashboard() {
       </button>
 
       {/* QUICK ACTIONS */}
-      <div className="grid grid-cols-3 gap-2.5 mb-6 reveal reveal-5" data-testid="quick-actions">
+      <div className="grid grid-cols-3 gap-2.5 mb-6 reveal reveal-4" data-testid="quick-actions">
         {[
           { icon: Camera, label: "Upload\nPhotos", id: "upload-photos" },
           { icon: UserPlus, label: "New\nClient", id: "new-client" },
@@ -205,7 +201,7 @@ export default function Dashboard() {
       </div>
 
       {/* BUSINESS SNAPSHOT */}
-      <section className="mb-6 reveal reveal-6" data-testid="snapshot-section">
+      <section className="mb-6 reveal reveal-5" data-testid="snapshot-section">
         <div className="flex items-center justify-between mb-3">
           <h2 className="font-display font-semibold text-[15px]">Business Snapshot</h2>
           <span className="text-[11px] font-mono tracking-wider uppercase" style={{ color: "var(--text-faint)" }}>
@@ -221,7 +217,7 @@ export default function Dashboard() {
       </section>
 
       {/* QUOTE PIPELINE */}
-      <section className="mb-6 reveal reveal-7" data-testid="pipeline-section">
+      <section className="mb-6 reveal reveal-6" data-testid="pipeline-section">
         <div className="flex items-center justify-between mb-3">
           <h2 className="font-display font-semibold text-[15px]">Quote Pipeline</h2>
           <button
@@ -245,7 +241,7 @@ export default function Dashboard() {
       </section>
 
       {/* SUBGRADE AI HIDDEN COST CARD */}
-      <section className="mb-6 reveal reveal-8" data-testid="subgrade-card">
+      <section className="mb-6 reveal reveal-7" data-testid="subgrade-card">
         <button
           onClick={() => navigate("/subgrade")}
           className="w-full text-left rounded-2xl p-[1px]"
