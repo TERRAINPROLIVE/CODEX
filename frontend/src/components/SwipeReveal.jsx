@@ -36,7 +36,11 @@ export default function SwipeReveal({ children, actions, maxReveal = 132, testid
   }, [dragging, maxReveal]);
 
   return (
-    <div className="swipe-wrap" data-testid={testid}>
+    <div
+      className="swipe-wrap"
+      data-testid={testid}
+      data-open={offset < -2 ? "true" : "false"}
+    >
       <div className="swipe-actions" style={{ width: maxReveal }}>
         {actions}
       </div>

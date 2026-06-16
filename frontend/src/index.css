@@ -567,6 +567,13 @@ body::before {
     gap: 6px;
     padding: 6px 6px 6px 4px;
     z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.swipe-wrap[data-open="true"] .swipe-actions {
+    opacity: 1;
+    pointer-events: auto;
 }
 .swipe-content {
     position: relative;

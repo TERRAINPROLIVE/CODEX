@@ -50,6 +50,39 @@ export const RECENT_ACTIVITY = [
   },
 ];
 
+export const FOLLOWUPS = [
+  {
+    id: "242",
+    client: "Outback Civil",
+    quoteNo: "Q-0242",
+    amount: 4900,
+    job: "Trenching + drainage",
+    age: 7,
+    risk: "medium",
+    note: "No response since quote sent",
+  },
+  {
+    id: "240",
+    client: "Riverside Homes",
+    quoteNo: "Q-0240",
+    amount: 9300,
+    job: "Site cut + retaining wall",
+    age: 9,
+    risk: "high",
+    note: "Owner away — call back Monday",
+  },
+  {
+    id: "239",
+    client: "Coastal Concrete",
+    quoteNo: "Q-0239",
+    amount: 8200,
+    job: "Exposed agg patio",
+    age: 5,
+    risk: "medium",
+    note: "Waiting on engineering plans",
+  },
+];
+
 export const CLIENTS = [
   { id: 1, name: "Smith Earthworks", company: "Smith Earthworks Pty Ltd", phone: "0412 884 221", email: "mark@smithearth.com.au", suburb: "Carindale", jobs: 4, value: 24300 },
   { id: 2, name: "Jones Civil", company: "Jones Civil Group", phone: "0455 110 882", email: "dave@jonescivil.au", suburb: "Coorparoo", jobs: 6, value: 58200 },
@@ -99,6 +132,8 @@ export const DASHBOARD_RISKS = [
   { quote: "Q-0246", flag: "Delivery + access not allowed for", severity: "high", est: 720 },
   { quote: "Q-0243", flag: "Disposal/tip fees missing", severity: "medium", est: 460 },
 ];
+
+export const MARGIN_AT_RISK = 1180; // sum of unprotected margin SUBGRADE AI detected
 
 export const STATUS_COLORS = {
   Sent: "amber",
