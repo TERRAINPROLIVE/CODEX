@@ -622,12 +622,12 @@ body::before {
     .mobile-shell { border: none; }
 }
 
-/* Floating Action Button — refined gold gradient */
+/* Floating Action Button — STEADY: no rotation, no lift, only scale + glow on interaction */
 .fab {
     position: fixed;
     bottom: 26px;
     left: 50%;
-    transform: translateX(-50%);
+    transform: translateX(-50%) scale(1);
     width: 58px;
     height: 58px;
     border-radius: 999px;
@@ -642,13 +642,42 @@ body::before {
     box-shadow:
         0 0 0 5px rgba(8, 8, 10, 0.95),
         0 0 0 6px rgba(252,213,53,0.30),
-        0 1px 0 rgba(255,255,255,0.35) inset,
+        0 1px 0 rgba(255,255,255,0.45) inset,
+        0 -1px 0 rgba(0,0,0,0.18) inset,
         0 14px 36px -10px rgba(240,185,11,0.65);
-    transition: transform 0.18s cubic-bezier(0.2,0.7,0.2,1);
+    transition:
+        transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+        filter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform, box-shadow;
     cursor: pointer;
+    /* Lock against any inherited rotation */
+    animation: none !important;
+    transform-origin: center center;
 }
-.fab:hover { transform: translateX(-50%) translateY(-2px); }
-.fab:active { transform: translateX(-50%) translateY(0) scale(0.96); }
+.fab > * { animation: none !important; }
+.fab:hover {
+    transform: translateX(-50%) scale(1.05);
+    filter: brightness(1.04);
+    box-shadow:
+        0 0 0 5px rgba(8, 8, 10, 0.95),
+        0 0 0 6px rgba(252,213,53,0.55),
+        0 1px 0 rgba(255,255,255,0.55) inset,
+        0 -1px 0 rgba(0,0,0,0.18) inset,
+        0 18px 48px -8px rgba(240,185,11,0.90),
+        0 0 40px -4px rgba(252,213,53,0.55);
+}
+.fab:active {
+    transform: translateX(-50%) scale(1.02);
+    filter: brightness(0.98);
+    box-shadow:
+        0 0 0 5px rgba(8, 8, 10, 0.95),
+        0 0 0 6px rgba(252,213,53,0.65),
+        0 1px 0 rgba(255,255,255,0.55) inset,
+        0 -1px 0 rgba(0,0,0,0.22) inset,
+        0 22px 56px -8px rgba(240,185,11,1),
+        0 0 60px -4px rgba(252,213,53,0.7);
+}
 
 /* Step indicator */
 .step-bar {
