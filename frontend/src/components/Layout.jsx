@@ -39,9 +39,10 @@ export default function Layout({ children }) {
             data-testid="bottom-nav"
             className="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-40"
             style={{
-              background: "linear-gradient(180deg, rgba(10,10,11,0.7) 0%, rgba(10,10,11,0.98) 35%)",
-              backdropFilter: "blur(20px)",
-              borderTop: "1px solid var(--border-soft)",
+              background: "linear-gradient(180deg, rgba(8,8,10,0.0) 0%, rgba(8,8,10,0.92) 40%, rgba(8,8,10,0.98) 100%)",
+              backdropFilter: "blur(28px) saturate(140%)",
+              WebkitBackdropFilter: "blur(28px) saturate(140%)",
+              borderTop: "1px solid var(--border-strong)",
             }}
           >
             <div className="grid grid-cols-5 px-2 pt-2 pb-5">

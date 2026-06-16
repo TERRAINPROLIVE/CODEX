@@ -1,9 +1,10 @@
-import React from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Bell, Search, Plus, Camera, UserPlus, CalendarPlus,
   ArrowUpRight, ArrowRight, ShieldAlert, Sparkles, Activity,
-  Send, Clock, CheckCircle2, FileEdit, ChevronRight, TrendingUp
+  Send, Clock, CheckCircle2, FileEdit, ChevronRight, TrendingUp,
+  ChevronDown, TrendingDown
 } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { CountUp } from "@/components/CountUp";
@@ -44,11 +45,18 @@ function PipelineRow({ icon: Icon, label, count, tone }) {
   };
   const c = colors[tone];
   return (
-    <div className="flex items-center justify-between py-3" data-testid={`pipeline-row-${tone}`}>
+    <button
+      className="press-row w-full flex items-center justify-between py-4 px-1 rounded-lg"
+      data-testid={`pipeline-row-${tone}`}
+    >
       <div className="flex items-center gap-3">
         <div
-          className="w-9 h-9 rounded-xl flex items-center justify-center"
-          style={{ background: "var(--surface-3)", border: "1px solid var(--border)" }}
+          className="w-10 h-10 rounded-xl flex items-center justify-center"
+          style={{
+            background: "rgba(255,255,255,0.03)",
+            border: "1px solid var(--border-strong)",
+            backdropFilter: "blur(8px)",
+          }}
         >
           <Icon className="lucide" size={16} style={{ color: c }} />
         </div>
@@ -58,7 +66,7 @@ function PipelineRow({ icon: Icon, label, count, tone }) {
         <span className="font-mono font-semibold text-[15px]" style={{ color: c }}>{String(count).padStart(2, "0")}</span>
         <ChevronRight className="lucide" size={16} style={{ color: "var(--text-faint)" }} />
       </div>
-    </div>
+    </button>
   );
 }
 
@@ -72,7 +80,7 @@ function ActivityCard({ item }) {
   return (
     <button
       data-testid={`activity-${item.id}`}
-      className="bedrock-card w-full text-left p-4 flex items-center gap-3 hover:translate-y-[-1px]"
+      className="bedrock-card hover-lift w-full text-left p-4 flex items-center gap-3"
     >
       <div
         className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0"
@@ -105,11 +113,12 @@ function ActivityCard({ item }) {
 
 export default function Dashboard() {
   const navigate = useNavigate();
+  const [subgradeOpen, setSubgradeOpen] = useState(false);
 
   return (
-    <div className="px-5 pt-12 pb-6" data-testid="dashboard-page">
+    <div className="px-6 pt-14 pb-8" data-testid="dashboard-page">
       {/* HEADER */}
-      <header className="flex items-center justify-between mb-6" data-testid="dashboard-header">
+      <header className="flex items-center justify-between mb-8" data-testid="dashboard-header">
         <Logo />
         <button
           aria-label="Notifications"
@@ -163,7 +172,7 @@ export default function Dashboard() {
       <button
         data-testid="new-quote-btn"
         onClick={() => navigate("/new-quote")}
-        className="gold-btn w-full rounded-2xl px-5 py-5 mb-5 flex items-center justify-between gold-glow reveal reveal-3"
+        className="gold-btn gold-sweep hover-lift-gold w-full rounded-2xl px-6 py-6 mb-6 flex items-center justify-between gold-glow reveal reveal-3"
       >
         <div className="text-left">
           <div className="font-display font-bold text-[20px] leading-tight">New Quote</div>
@@ -187,7 +196,7 @@ export default function Dashboard() {
           <button
             key={id}
             data-testid={`quick-action-${id}`}
-            className="bedrock-card p-3.5 flex flex-col items-start gap-3 hover:translate-y-[-1px]"
+            className="bedrock-card hover-lift p-4 flex flex-col items-start gap-3"
           >
             <div
               className="w-9 h-9 rounded-lg flex items-center justify-center"
@@ -208,7 +217,7 @@ export default function Dashboard() {
             This week
           </span>
         </div>
-        <div className="bedrock-card p-3.5 grid grid-cols-2 gap-2.5 relative top-hairline">
+        <div className="bedrock-card p-4 grid grid-cols-2 gap-3 relative top-hairline">
           <StatTile label="Quotes Sent" value={SNAPSHOT.quotesSent} raw={SNAPSHOT.quotesSent} testid="stat-quotes-sent" />
           <StatTile label="Awaiting" value={SNAPSHOT.awaitingApproval} raw={SNAPSHOT.awaitingApproval} accent="var(--amber)" testid="stat-awaiting" />
           <StatTile label="Jobs Won" value={SNAPSHOT.jobsWon} raw={SNAPSHOT.jobsWon} accent="var(--green)" testid="stat-jobs-won" />
@@ -240,93 +249,166 @@ export default function Dashboard() {
         </div>
       </section>
 
-      {/* SUBGRADE AI HIDDEN COST CARD */}
-      <section className="mb-6 reveal reveal-7" data-testid="subgrade-card">
-        <button
-          onClick={() => navigate("/subgrade")}
-          className="w-full text-left rounded-2xl p-[1px]"
-          style={{
-            background: "linear-gradient(135deg, rgba(240,185,11,0.55), rgba(240,185,11,0.05) 60%, rgba(240,185,11,0.4))",
+      {/* SUBGRADE AI — ELITE HERO CARD */}
+      <section className="mb-7 reveal reveal-7" data-testid="subgrade-card">
+        <div
+          className="subgrade-card"
+          onClick={() => setSubgradeOpen((o) => !o)}
+          role="button"
+          tabIndex={0}
+          aria-expanded={subgradeOpen}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              setSubgradeOpen((o) => !o);
+            }
           }}
         >
-          <div
-            className="rounded-2xl p-5 relative overflow-hidden"
-            style={{
-              background:
-                "radial-gradient(120% 100% at 0% 0%, rgba(240,185,11,0.10) 0%, transparent 55%), linear-gradient(180deg, #16161A 0%, #111114 100%)",
-            }}
-          >
+          <div className="subgrade-inner">
             {/* Header */}
-            <div className="flex items-start justify-between mb-3">
-              <div className="flex items-center gap-2">
+            <div className="flex items-start justify-between mb-4">
+              <div className="flex items-center gap-3">
                 <div
-                  className="w-9 h-9 rounded-xl flex items-center justify-center"
-                  style={{ background: "rgba(240,185,11,0.18)", border: "1px solid rgba(240,185,11,0.35)" }}
+                  className="w-11 h-11 rounded-xl flex items-center justify-center relative"
+                  style={{
+                    background: "linear-gradient(180deg, rgba(252,213,53,0.20), rgba(240,185,11,0.08))",
+                    border: "1px solid rgba(252,213,53,0.35)",
+                  }}
                 >
-                  <ShieldAlert className="lucide" size={17} style={{ color: "var(--gold-bright)" }} />
+                  <ShieldAlert className="lucide" size={18} style={{ color: "var(--gold-bright)" }} />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-display font-bold text-[14.5px]">SUBGRADE AI</span>
-                    <Sparkles size={13} style={{ color: "var(--gold-bright)" }} />
+                    <span className="font-display font-bold text-[15px] tracking-tight">SUBGRADE AI</span>
+                    <Sparkles size={13} style={{ color: "var(--gold-bright)" }} className="pulse-dot" />
                   </div>
-                  <div className="text-[10.5px] font-mono tracking-wider uppercase" style={{ color: "var(--text-faint)" }}>
+                  <div className="text-[10px] font-mono tracking-[0.15em] uppercase" style={{ color: "var(--text-faint)" }}>
                     Hidden Cost Intelligence
                   </div>
                 </div>
               </div>
-              <span className="tag-pill tag-red">
-                <span
-                  className="w-1.5 h-1.5 rounded-full pulse-dot"
-                  style={{ background: "var(--red)" }}
-                />
-                Margin Risk
-              </span>
+              <div className="flex items-center gap-2">
+                <span className="tag-pill tag-red">
+                  <span className="w-1.5 h-1.5 rounded-full pulse-dot" style={{ background: "var(--red)" }} />
+                  Margin Risk
+                </span>
+              </div>
             </div>
 
-            {/* Message */}
-            <p className="text-[14.5px] leading-snug mb-4" style={{ color: "var(--text)" }}>
+            {/* Headline */}
+            <p className="text-[15px] leading-snug mb-5" style={{ color: "var(--text)" }}>
               <span style={{ color: "var(--gold-bright)" }} className="font-semibold">2 quotes</span>{" "}
-              may be missing <span className="font-semibold">delivery</span>, <span className="font-semibold">access</span>{" "}
-              or <span className="font-semibold">disposal</span> allowances.
+              may be missing <span className="font-semibold">delivery</span>,{" "}
+              <span className="font-semibold">access</span> or{" "}
+              <span className="font-semibold">disposal</span> allowances.
             </p>
 
-            {/* Detected items */}
-            <div className="space-y-1.5 mb-4">
-              {DASHBOARD_RISKS.map((r, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-center justify-between text-[12px] px-3 py-2 rounded-lg"
-                  style={{ background: "rgba(255,255,255,0.03)", border: "1px solid var(--border-soft)" }}
-                  data-testid={`subgrade-risk-${idx}`}
-                >
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span className="font-mono font-semibold text-[11px]" style={{ color: "var(--gold-bright)" }}>{r.quote}</span>
-                    <span className="truncate" style={{ color: "var(--text-muted)" }}>{r.flag}</span>
-                  </div>
-                  <span className="font-mono font-semibold text-[12px]" style={{ color: "var(--amber)" }}>+${r.est}</span>
+            {/* CONTRAST METRICS — always visible, the wow moment */}
+            <div className="grid grid-cols-2 gap-3 mb-1" data-testid="subgrade-contrast">
+              <div className="rounded-xl p-3.5" style={{ background: "rgba(246,70,93,0.06)", border: "1px solid rgba(246,70,93,0.18)" }}>
+                <div className="flex items-center gap-1.5 mb-1.5">
+                  <TrendingDown size={11} style={{ color: "var(--red)" }} />
+                  <span className="text-[9.5px] font-mono tracking-[0.15em] uppercase" style={{ color: "var(--red)" }}>Without AI</span>
                 </div>
-              ))}
-            </div>
-
-            {/* CTA */}
-            <div
-              className="flex items-center justify-between gap-3 px-4 py-3 rounded-xl"
-              style={{ background: "rgba(240,185,11,0.10)", border: "1px solid rgba(240,185,11,0.25)" }}
-              data-testid="subgrade-review-btn"
-            >
-              <div>
-                <div className="text-[11px] font-mono uppercase tracking-wider" style={{ color: "var(--text-faint)" }}>
-                  Recommended action
+                <div className="font-mono font-bold text-[20px] leading-none mb-1" style={{ color: "var(--red)" }}>
+                  −3.8%
                 </div>
-                <div className="text-[13.5px] font-semibold" style={{ color: "var(--gold-bright)" }}>
-                  Review margin risks
+                <div className="text-[10.5px]" style={{ color: "var(--text-faint)" }}>margin loss</div>
+                <div className="contrast-bar contrast-bar-red mt-2.5">
+                  <span style={{ width: subgradeOpen ? "32%" : "0%" }} />
                 </div>
               </div>
-              <ArrowRight size={18} style={{ color: "var(--gold-bright)" }} />
+              <div className="rounded-xl p-3.5 relative overflow-hidden"
+                   style={{ background: "rgba(240,185,11,0.08)", border: "1px solid rgba(252,213,53,0.30)" }}>
+                <div className="flex items-center gap-1.5 mb-1.5">
+                  <TrendingUp size={11} style={{ color: "var(--gold-bright)" }} />
+                  <span className="text-[9.5px] font-mono tracking-[0.15em] uppercase" style={{ color: "var(--gold-bright)" }}>With AI</span>
+                </div>
+                <div className="font-mono font-bold text-[20px] leading-none mb-1" style={{ color: "var(--gold-bright)" }}>
+                  +22.0%
+                </div>
+                <div className="text-[10.5px]" style={{ color: "var(--text-faint)" }}>protected margin</div>
+                <div className="contrast-bar contrast-bar-gold mt-2.5">
+                  <span style={{ width: subgradeOpen ? "92%" : "0%" }} />
+                </div>
+              </div>
+            </div>
+
+            {/* Toggle hint */}
+            <div className="flex items-center justify-center gap-1.5 mt-4 select-none">
+              <span className="text-[10.5px] font-mono tracking-[0.18em] uppercase"
+                    style={{ color: "var(--text-faint)" }}>
+                {subgradeOpen ? "Hide details" : "Tap to expand"}
+              </span>
+              <ChevronDown
+                size={13}
+                style={{
+                  color: "var(--text-faint)",
+                  transform: subgradeOpen ? "rotate(180deg)" : "rotate(0deg)",
+                  transition: "transform 320ms cubic-bezier(0.16, 1, 0.3, 1)",
+                }}
+              />
+            </div>
+
+            {/* ACCORDION — Detected risks with staggered reveal */}
+            <div className={`subgrade-expand ${subgradeOpen ? "open" : ""}`}>
+              <div className="inner">
+                <div className="mt-5 pt-5" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+                  <div className="text-[10px] font-mono tracking-[0.18em] uppercase mb-3"
+                       style={{ color: "var(--text-faint)" }}>
+                    Detected risks
+                  </div>
+                  <div className="space-y-2 mb-4">
+                    {DASHBOARD_RISKS.map((r, idx) => (
+                      <div
+                        key={idx}
+                        className="subgrade-stagger flex items-center justify-between text-[12.5px] px-3.5 py-2.5 rounded-lg"
+                        style={{
+                          background: "rgba(255,255,255,0.025)",
+                          border: "1px solid rgba(255,255,255,0.06)",
+                          "--i": idx + 1,
+                        }}
+                        data-testid={`subgrade-risk-${idx}`}
+                      >
+                        <div className="flex items-center gap-2.5 min-w-0">
+                          <span className="font-mono font-semibold text-[11px] px-1.5 py-0.5 rounded"
+                                style={{ background: "rgba(240,185,11,0.10)", color: "var(--gold-bright)" }}>
+                            {r.quote}
+                          </span>
+                          <span className="truncate" style={{ color: "var(--text-muted)" }}>{r.flag}</span>
+                        </div>
+                        <span className="font-mono font-semibold text-[13px] shrink-0"
+                              style={{ color: "var(--amber)" }}>+${r.est}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  {/* CTA inside expanded state */}
+                  <button
+                    onClick={(e) => { e.stopPropagation(); navigate("/subgrade"); }}
+                    className="subgrade-stagger w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-xl press-row"
+                    style={{
+                      background: "linear-gradient(180deg, rgba(240,185,11,0.14), rgba(240,185,11,0.06))",
+                      border: "1px solid rgba(252,213,53,0.30)",
+                      "--i": DASHBOARD_RISKS.length + 1,
+                    }}
+                    data-testid="subgrade-review-btn"
+                  >
+                    <div className="text-left">
+                      <div className="text-[10px] font-mono uppercase tracking-[0.18em]" style={{ color: "var(--text-faint)" }}>
+                        Recommended action
+                      </div>
+                      <div className="text-[13.5px] font-semibold" style={{ color: "var(--gold-bright)" }}>
+                        Review full SUBGRADE report
+                      </div>
+                    </div>
+                    <ArrowRight size={17} style={{ color: "var(--gold-bright)" }} />
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
-        </button>
+        </div>
       </section>
 
       {/* RECENT ACTIVITY */}
