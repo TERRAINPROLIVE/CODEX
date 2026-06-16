@@ -414,40 +414,7 @@ function Step3({ quote, acceptRisk, setAcceptRisk }) {
         </div>
       </div>
 
-      <SectionLabel>Detected Risks</SectionLabel>
-      <div className="space-y-2">
-        {flagged.map((f, i) => (
-          <div
-            key={i}
-            className="bedrock-card p-3.5 flex items-center gap-3"
-            data-testid={`qb-risk-${i}`}
-            style={{ opacity: f.hit ? 1 : 0.55 }}
-          >
-            <div
-              className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0"
-              style={{
-                background: f.hit ? "rgba(246,70,93,0.08)" : "var(--surface-3)",
-                border: `1px solid ${f.hit ? "rgba(246,70,93,0.18)" : "var(--border)"}`,
-              }}
-            >
-              <f.icon size={17} style={{ color: f.hit ? "var(--red)" : "var(--text-muted)" }} />
-            </div>
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center justify-between">
-                <span className="text-[13.5px] font-semibold">{f.label}</span>
-                {f.hit ? (
-                  <span className="font-mono text-[12.5px] font-semibold" style={{ color: "var(--amber)" }}>
-                    +${f.est}
-                  </span>
-                ) : (
-                  <span className="font-mono text-[10.5px]" style={{ color: "var(--text-faint)" }}>SAFE</span>
-                )}
-              </div>
-              <div className="text-[11.5px]" style={{ color: "var(--text-muted)" }}>{f.note}</div>
-            </div>
-          </div>
-        ))}
-      </div>
+      <CollapsibleRisksList risks={flagged} totalRec={totalRec} />
 
       <div
         className="rounded-2xl p-4"
@@ -755,6 +722,118 @@ function Step5({ quote, client, jobTypes, onDone }) {
           </button>
         </div>
       )}
+    </div>
+  );
+}
+
+/* ---------------- Collapsible risks list (Subgrade AI — mirrors Step 5 architecture) ---------------- */
+function CollapsibleRisksList({ risks, totalRec }) {
+  const [open, setOpen] = useState(false);
+  const hits = risks.filter((r) => r.hit);
+  const count = hits.length;
+
+  return (
+    <div className="bedrock-card overflow-hidden" data-testid="qb-detected-risks">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        className="press-row w-full flex items-center justify-between px-4 py-3.5 text-left"
+      >
+        <div className="flex items-center gap-3">
+          <div
+            className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 relative"
+            style={{
+              background: "rgba(250,178,62,0.10)",
+              border: "1px solid rgba(250,178,62,0.30)",
+            }}
+          >
+            <AlertTriangle size={16} style={{ color: "var(--amber)" }} strokeWidth={2.5} />
+            <span
+              className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full pulse-dot"
+              style={{ background: "var(--red)", boxShadow: "0 0 6px var(--red)" }}
+            />
+          </div>
+          <div className="min-w-0">
+            <div className="flex items-center gap-2">
+              <span className="text-[10px] font-mono uppercase font-bold tracking-[0.18em]" style={{ color: "var(--gold-bright)" }}>
+                SUBGRADE&nbsp;AI
+              </span>
+              <Sparkles size={10} style={{ color: "var(--gold-bright)" }} />
+            </div>
+            <div className="text-[14px] font-semibold leading-tight mt-0.5" style={{ color: "var(--text)" }}>
+              {count} Detected Margin {count === 1 ? "Risk" : "Risks"}
+            </div>
+          </div>
+        </div>
+        <div className="flex items-center gap-2.5 shrink-0 pl-2">
+          <span
+            className="font-mono font-semibold text-[12.5px]"
+            style={{ color: "var(--amber)" }}
+          >
+            +${totalRec}
+          </span>
+          <ChevronDown
+            size={17}
+            style={{
+              color: "rgba(255,255,255,0.40)",
+              transform: open ? "rotate(180deg)" : "rotate(0deg)",
+              transition: "transform 320ms cubic-bezier(0.16, 1, 0.3, 1)",
+            }}
+          />
+        </div>
+      </button>
+
+      <div className={`collapse-grid ${open ? "open" : ""}`}>
+        <div className="inner">
+          <div
+            className="px-4 pt-1 pb-4 space-y-2"
+            style={{ borderTop: "1px solid rgba(255,255,255,0.05)" }}
+          >
+            <div className="h-1" />
+            {risks.map((f, i) => (
+              <div
+                key={i}
+                className="flex items-start gap-3 py-2"
+                data-testid={`qb-risk-${i}`}
+                style={{ opacity: f.hit ? 1 : 0.50 }}
+              >
+                <div
+                  className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5"
+                  style={{
+                    background: f.hit ? "rgba(250,178,62,0.08)" : "rgba(255,255,255,0.03)",
+                    border: `1px solid ${f.hit ? "rgba(250,178,62,0.22)" : "rgba(255,255,255,0.06)"}`,
+                  }}
+                >
+                  <f.icon size={15} style={{ color: f.hit ? "var(--amber)" : "var(--text-muted)" }} />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[13.5px] font-semibold leading-tight" style={{ color: "var(--text)" }}>
+                      {f.label}
+                    </span>
+                    {f.hit ? (
+                      <span className="font-mono text-[12.5px] font-semibold shrink-0" style={{ color: "var(--amber)" }}>
+                        +${f.est}
+                      </span>
+                    ) : (
+                      <span
+                        className="font-mono text-[9.5px] tracking-[0.14em] shrink-0 px-1.5 py-0.5 rounded"
+                        style={{ background: "rgba(255,255,255,0.04)", color: "rgba(255,255,255,0.40)" }}
+                      >
+                        SAFE
+                      </span>
+                    )}
+                  </div>
+                  <div className="text-[11.5px] mt-0.5" style={{ color: "rgba(255,255,255,0.55)" }}>
+                    {f.note}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
