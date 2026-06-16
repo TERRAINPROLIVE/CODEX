@@ -5,7 +5,7 @@ import {
   ShieldAlert, Sparkles, Send, Loader2, FileText, Mail, MapPin,
   Phone, User, AlertTriangle, TrendingUp, Truck, Forklift, Route,
   Trash2, Clock, Users, PackageMinus, Hourglass, FileBadge, CloudRain,
-  Wrench, Boxes, Landmark, Check as CheckIcon
+  Wrench, Boxes, Landmark, Check as CheckIcon, Info
 } from "lucide-react";
 import { TRADE_CATEGORIES, JOB_QUESTIONS } from "@/data/jobTypes";
 import { CountUp } from "@/components/CountUp";
@@ -560,6 +560,7 @@ function Step4({ quote }) {
 /* ---------------- STEP 5 — Send Quote ---------------- */
 function Step5({ quote, client, jobTypes, onDone }) {
   const [sent, setSent] = useState(false);
+  const [tipOpen, setTipOpen] = useState(false);
   const labels = jobTypes
     .map((jt) => {
       for (const c of TRADE_CATEGORIES) {
@@ -617,12 +618,83 @@ function Step5({ quote, client, jobTypes, onDone }) {
         }}
         data-testid="qb-total-card"
       >
-        <div className="flex items-center justify-between mb-1">
-          <span className="text-[10.5px] font-mono uppercase tracking-[0.22em] font-semibold" style={{ color: "rgba(255,255,255,0.55)" }}>
-            Total Price
-          </span>
-          <span className="tag-pill tag-gold">INC. GST</span>
+        {/* Top row — engine verified micro-label + INC. GST + info */}
+        <div className="flex items-center justify-between mb-2.5">
+          <div className="flex items-center gap-1.5" data-testid="engine-verified">
+            <span
+              className="w-1.5 h-1.5 rounded-full pulse-dot"
+              style={{ background: "var(--green)", boxShadow: "0 0 6px var(--green)" }}
+            />
+            <span
+              className="font-mono uppercase font-semibold"
+              style={{ fontSize: "9.5px", letterSpacing: "0.22em", color: "rgba(255,255,255,0.50)" }}
+            >
+              Engine&nbsp;Verified
+            </span>
+          </div>
+          <div className="relative flex items-center gap-1.5">
+            <span className="tag-pill tag-gold">INC. GST</span>
+            <button
+              type="button"
+              onClick={() => setTipOpen((v) => !v)}
+              aria-label="How was this calculated?"
+              data-testid="gst-info-btn"
+              className="w-5 h-5 rounded-full flex items-center justify-center transition-colors"
+              style={{
+                background: tipOpen ? "rgba(252,213,53,0.18)" : "rgba(255,255,255,0.04)",
+                border: `1px solid ${tipOpen ? "rgba(252,213,53,0.40)" : "rgba(255,255,255,0.10)"}`,
+              }}
+            >
+              <Info size={11} style={{ color: tipOpen ? "var(--gold-bright)" : "rgba(255,255,255,0.55)" }} />
+            </button>
+            {/* Tooltip popover */}
+            {tipOpen && (
+              <div
+                className="absolute right-0 top-full mt-2 z-30 anim-fade-up"
+                style={{ width: "260px" }}
+                data-testid="gst-tooltip"
+              >
+                <div
+                  className="rounded-lg p-3 text-[11.5px] leading-snug"
+                  style={{
+                    background: "rgba(15, 15, 19, 0.96)",
+                    border: "1px solid rgba(252,213,53,0.30)",
+                    color: "rgba(255,255,255,0.75)",
+                    backdropFilter: "blur(20px)",
+                    boxShadow: "0 16px 40px -8px rgba(0,0,0,0.7)",
+                  }}
+                >
+                  <div
+                    className="font-mono uppercase mb-1.5"
+                    style={{ fontSize: "9px", letterSpacing: "0.22em", color: "var(--gold-bright)" }}
+                  >
+                    How it&apos;s calculated
+                  </div>
+                  Calculated by the <span style={{ color: "var(--gold-bright)" }} className="font-semibold">BEDROCK engine</span> using your site dimensions, live material rates and{" "}
+                  <span style={{ color: "var(--gold-bright)" }} className="font-semibold">SUBGRADE&nbsp;AI</span> hidden-cost allowances.
+                </div>
+                {/* Pointer */}
+                <div
+                  className="absolute -top-1.5 right-2 w-3 h-3 rotate-45"
+                  style={{
+                    background: "rgba(15, 15, 19, 0.96)",
+                    borderLeft: "1px solid rgba(252,213,53,0.30)",
+                    borderTop: "1px solid rgba(252,213,53,0.30)",
+                  }}
+                />
+              </div>
+            )}
+          </div>
         </div>
+
+        {/* TOTAL PRICE label */}
+        <span
+          className="text-[10.5px] font-mono uppercase tracking-[0.22em] font-semibold"
+          style={{ color: "rgba(255,255,255,0.55)" }}
+        >
+          Total Price
+        </span>
+        {/* Big total */}
         <div
           className="font-mono font-bold leading-[1] mt-1.5"
           style={{
@@ -635,11 +707,21 @@ function Step5({ quote, client, jobTypes, onDone }) {
         >
           <CountUp value={quote.total} prefix="$" duration={1200} />
         </div>
+
+        {/* Deposit row */}
         <div className="flex items-center justify-between mt-4 pt-3.5" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
-          <span className="text-[12.5px] font-medium" style={{ color: "rgba(255,255,255,0.65)" }}>
-            Deposit <span className="font-mono text-[10.5px]" style={{ color: "rgba(255,255,255,0.40)" }}>(20%)</span>
-          </span>
-          <span className="font-mono font-semibold text-[18px]" style={{ color: "var(--text)" }}>
+          <div className="min-w-0">
+            <div className="text-[13px] font-medium leading-tight" style={{ color: "rgba(255,255,255,0.72)" }}>
+              Engine Calculated Deposit
+            </div>
+            <div
+              className="font-mono mt-0.5"
+              style={{ fontSize: "10px", letterSpacing: "0.18em", color: "rgba(255,255,255,0.35)" }}
+            >
+              20% &middot; PARAMETRIC
+            </div>
+          </div>
+          <span className="font-mono font-semibold text-[18px] shrink-0" style={{ color: "var(--text)" }}>
             <CountUp value={quote.total * 0.2} prefix="$" duration={1200} />
           </span>
         </div>
