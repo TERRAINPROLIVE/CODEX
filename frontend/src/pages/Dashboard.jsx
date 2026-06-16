@@ -1,13 +1,15 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Bell, Search, Plus, Camera, UserPlus, CalendarPlus,
   ArrowUpRight, ArrowRight, ShieldAlert, Sparkles, Activity,
   Send, Clock, CheckCircle2, FileEdit, ChevronRight, TrendingUp,
-  ChevronDown, TrendingDown
+  ChevronDown, TrendingDown, Phone
 } from "lucide-react";
 import { Logo } from "@/components/Logo";
 import { CountUp } from "@/components/CountUp";
+import SwipeReveal from "@/components/SwipeReveal";
+import { ActivityRowSkeleton, StatSkeleton } from "@/components/Skeleton";
 import { USER, SNAPSHOT, PIPELINE, RECENT_ACTIVITY, DASHBOARD_RISKS } from "@/data/mockData";
 
 const fmtMoney = (n) => `$${n.toLocaleString("en-AU")}`;
@@ -114,6 +116,12 @@ function ActivityCard({ item }) {
 export default function Dashboard() {
   const navigate = useNavigate();
   const [subgradeOpen, setSubgradeOpen] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const t = setTimeout(() => setLoading(false), 850);
+    return () => clearTimeout(t);
+  }, []);
 
   return (
     <div className="px-6 pt-14 pb-8" data-testid="dashboard-page">
@@ -218,10 +226,18 @@ export default function Dashboard() {
           </span>
         </div>
         <div className="bedrock-card p-4 grid grid-cols-2 gap-3 relative top-hairline">
-          <StatTile label="Quotes Sent" value={SNAPSHOT.quotesSent} raw={SNAPSHOT.quotesSent} testid="stat-quotes-sent" />
-          <StatTile label="Awaiting" value={SNAPSHOT.awaitingApproval} raw={SNAPSHOT.awaitingApproval} accent="var(--amber)" testid="stat-awaiting" />
-          <StatTile label="Jobs Won" value={SNAPSHOT.jobsWon} raw={SNAPSHOT.jobsWon} accent="var(--green)" testid="stat-jobs-won" />
-          <StatTile label="Revenue" value={fmtMoney(SNAPSHOT.revenue)} raw={SNAPSHOT.revenue} isMoney accent="var(--gold-bright)" delta="+12.4%" testid="stat-revenue" />
+          {loading ? (
+            <>
+              <StatSkeleton /><StatSkeleton /><StatSkeleton /><StatSkeleton />
+            </>
+          ) : (
+            <>
+              <StatTile label="Quotes Sent" value={SNAPSHOT.quotesSent} raw={SNAPSHOT.quotesSent} testid="stat-quotes-sent" />
+              <StatTile label="Awaiting" value={SNAPSHOT.awaitingApproval} raw={SNAPSHOT.awaitingApproval} accent="var(--amber)" testid="stat-awaiting" />
+              <StatTile label="Jobs Won" value={SNAPSHOT.jobsWon} raw={SNAPSHOT.jobsWon} accent="var(--green)" testid="stat-jobs-won" />
+              <StatTile label="Revenue" value={fmtMoney(SNAPSHOT.revenue)} raw={SNAPSHOT.revenue} isMoney accent="var(--gold-bright)" delta="+12.4%" testid="stat-revenue" />
+            </>
+          )}
         </div>
       </section>
 
@@ -424,9 +440,42 @@ export default function Dashboard() {
           </button>
         </div>
         <div className="space-y-2.5">
-          {RECENT_ACTIVITY.map((item) => (
-            <ActivityCard key={item.id} item={item} />
-          ))}
+          {loading ? (
+            <>
+              <ActivityRowSkeleton />
+              <ActivityRowSkeleton />
+              <ActivityRowSkeleton />
+            </>
+          ) : (
+            RECENT_ACTIVITY.map((item) => (
+              <SwipeReveal
+                key={item.id}
+                testid={`activity-swipe-${item.id}`}
+                actions={
+                  <>
+                    <button
+                      className="swipe-action-btn gold"
+                      data-testid={`activity-call-${item.id}`}
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <Phone size={16} />
+                      <span>Call</span>
+                    </button>
+                    <button
+                      className="swipe-action-btn amber"
+                      data-testid={`activity-followup-${item.id}`}
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <Send size={16} />
+                      <span>Nudge</span>
+                    </button>
+                  </>
+                }
+              >
+                <ActivityCard item={item} />
+              </SwipeReveal>
+            ))
+          )}
         </div>
       </section>
     </div>

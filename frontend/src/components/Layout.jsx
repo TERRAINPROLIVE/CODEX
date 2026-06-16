@@ -45,7 +45,7 @@ export default function Layout({ children }) {
               borderTop: "1px solid var(--border-strong)",
             }}
           >
-            <div className="grid grid-cols-5 px-2 pt-2 pb-5">
+            <div className="grid grid-cols-5 px-2 pt-2.5 pb-5">
               {NAV.map((item, idx) => {
                 if (item.id === "spacer") return <div key="spacer" />;
                 const Icon = item.icon;
@@ -55,10 +55,11 @@ export default function Layout({ children }) {
                     key={item.id}
                     data-testid={`nav-${item.id}`}
                     onClick={() => navigate(item.path)}
-                    className="flex flex-col items-center justify-center gap-1 py-1 transition-colors"
+                    className={`nav-btn flex flex-col items-center justify-center gap-1 py-1 ${active ? "active" : ""}`}
                     style={{ color: active ? "var(--gold-bright)" : "var(--text-faint)" }}
                   >
-                    <Icon className="lucide" size={20} strokeWidth={active ? 2.4 : 1.75} />
+                    <span className="nav-pill" />
+                    <Icon className="lucide" size={21} strokeWidth={active ? 2.4 : 1.75} />
                     <span className="text-[10.5px] font-medium tracking-wide">{item.label}</span>
                   </button>
                 );
