@@ -678,12 +678,12 @@ function Step5({ quote, client, jobTypes, onDone }) {
         {/* Deposit row */}
         <div className="flex items-center justify-between mt-4 pt-3.5" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
           <div className="min-w-0">
-            <div className="text-[13px] font-medium leading-tight" style={{ color: "rgba(255,255,255,0.72)" }}>
+            <div className="text-[13.5px] font-semibold leading-tight" style={{ color: "#FFFFFF" }}>
               Engine Calculated Deposit
             </div>
             <div
               className="font-mono mt-0.5"
-              style={{ fontSize: "10px", letterSpacing: "0.18em", color: "rgba(255,255,255,0.35)" }}
+              style={{ fontSize: "10.5px", letterSpacing: "0.18em", color: "#8E8E93" }}
             >
               20% &middot; PARAMETRIC
             </div>
@@ -733,7 +733,11 @@ function CollapsibleRisksList({ risks, totalRec }) {
   const count = hits.length;
 
   return (
-    <div className="bedrock-card overflow-hidden" data-testid="qb-detected-risks">
+    <div
+      className="overflow-hidden rounded-2xl relative"
+      style={{ background: "#1A1A1E", border: "1px solid rgba(255,255,255,0.06)" }}
+      data-testid="qb-detected-risks"
+    >
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
@@ -742,41 +746,44 @@ function CollapsibleRisksList({ risks, totalRec }) {
       >
         <div className="flex items-center gap-3">
           <div
-            className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 relative"
+            className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 relative"
             style={{
-              background: "rgba(250,178,62,0.10)",
-              border: "1px solid rgba(250,178,62,0.30)",
+              background: "rgba(255, 179, 0, 0.16)",
+              border: "1px solid rgba(255, 179, 0, 0.45)",
             }}
           >
-            <AlertTriangle size={16} style={{ color: "var(--amber)" }} strokeWidth={2.5} />
+            <AlertTriangle size={17} style={{ color: "#FFB300" }} strokeWidth={2.5} />
             <span
               className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full pulse-dot"
-              style={{ background: "var(--red)", boxShadow: "0 0 6px var(--red)" }}
+              style={{ background: "#FF3B3B", boxShadow: "0 0 6px #FF3B3B" }}
             />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-mono uppercase font-bold tracking-[0.18em]" style={{ color: "var(--gold-bright)" }}>
+              <span
+                className="font-mono uppercase font-bold"
+                style={{ fontSize: "10px", letterSpacing: "0.18em", color: "#FFB300" }}
+              >
                 SUBGRADE&nbsp;AI
               </span>
-              <Sparkles size={10} style={{ color: "var(--gold-bright)" }} />
+              <Sparkles size={10} style={{ color: "#FFB300" }} />
             </div>
-            <div className="text-[14px] font-semibold leading-tight mt-0.5" style={{ color: "var(--text)" }}>
+            <div
+              className="text-[14.5px] font-semibold leading-tight mt-0.5"
+              style={{ color: "#FFFFFF" }}
+            >
               {count} Detected Margin {count === 1 ? "Risk" : "Risks"}
             </div>
           </div>
         </div>
         <div className="flex items-center gap-2.5 shrink-0 pl-2">
-          <span
-            className="font-mono font-semibold text-[12.5px]"
-            style={{ color: "var(--amber)" }}
-          >
+          <span className="font-mono font-semibold text-[12.5px]" style={{ color: "#FFB300" }}>
             +${totalRec}
           </span>
           <ChevronDown
             size={17}
             style={{
-              color: "rgba(255,255,255,0.40)",
+              color: "#8E8E93",
               transform: open ? "rotate(180deg)" : "rotate(0deg)",
               transition: "transform 320ms cubic-bezier(0.16, 1, 0.3, 1)",
             }}
@@ -801,31 +808,31 @@ function CollapsibleRisksList({ risks, totalRec }) {
                 <div
                   className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 mt-0.5"
                   style={{
-                    background: f.hit ? "rgba(250,178,62,0.08)" : "rgba(255,255,255,0.03)",
-                    border: `1px solid ${f.hit ? "rgba(250,178,62,0.22)" : "rgba(255,255,255,0.06)"}`,
+                    background: f.hit ? "rgba(255, 179, 0, 0.12)" : "rgba(255,255,255,0.03)",
+                    border: `1px solid ${f.hit ? "rgba(255, 179, 0, 0.30)" : "rgba(255,255,255,0.06)"}`,
                   }}
                 >
-                  <f.icon size={15} style={{ color: f.hit ? "var(--amber)" : "var(--text-muted)" }} />
+                  <f.icon size={15} style={{ color: f.hit ? "#FFB300" : "#8E8E93" }} />
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[13.5px] font-semibold leading-tight" style={{ color: "var(--text)" }}>
+                    <span className="text-[13.5px] font-semibold leading-tight" style={{ color: "#FFFFFF" }}>
                       {f.label}
                     </span>
                     {f.hit ? (
-                      <span className="font-mono text-[12.5px] font-semibold shrink-0" style={{ color: "var(--amber)" }}>
+                      <span className="font-mono text-[12.5px] font-semibold shrink-0" style={{ color: "#FFB300" }}>
                         +${f.est}
                       </span>
                     ) : (
                       <span
                         className="font-mono text-[9.5px] tracking-[0.14em] shrink-0 px-1.5 py-0.5 rounded"
-                        style={{ background: "rgba(255,255,255,0.04)", color: "rgba(255,255,255,0.40)" }}
+                        style={{ background: "rgba(255,255,255,0.04)", color: "#8E8E93" }}
                       >
                         SAFE
                       </span>
                     )}
                   </div>
-                  <div className="text-[11.5px] mt-0.5" style={{ color: "rgba(255,255,255,0.55)" }}>
+                  <div className="text-[12px] mt-0.5" style={{ color: "#8E8E93" }}>
                     {f.note}
                   </div>
                 </div>
@@ -844,13 +851,17 @@ function CollapsibleScopeList({ kind, items }) {
   const isInc = kind === "inclusions";
   const label = isInc ? "Inclusions" : "Exclusions";
   const Icon = isInc ? CheckIcon : X;
-  const accent = isInc ? "var(--green)" : "var(--red)";
-  const accentBg = isInc ? "rgba(20,204,140,0.10)" : "rgba(246,70,93,0.10)";
-  const accentBorder = isInc ? "rgba(20,204,140,0.30)" : "rgba(246,70,93,0.30)";
+
+  // Inclusions: deep forest green pill + vibrant green check
+  // Exclusions: dark burgundy pill + sharp red-orange cross
+  const pill = isInc
+    ? { bg: "rgba(15, 70, 45, 0.85)", border: "rgba(34, 197, 125, 0.45)", icon: "#22D67D" }
+    : { bg: "rgba(61, 15, 24, 0.85)", border: "rgba(251, 110, 79, 0.45)", icon: "#FB6E4F" };
 
   return (
     <div
-      className="bedrock-card overflow-hidden"
+      className="overflow-hidden rounded-2xl relative"
+      style={{ background: "#1A1A1E", border: "1px solid rgba(255,255,255,0.06)" }}
       data-testid={`qb-scope-${kind}`}
     >
       <button
@@ -861,16 +872,19 @@ function CollapsibleScopeList({ kind, items }) {
       >
         <div className="flex items-center gap-3">
           <div
-            className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0"
-            style={{ background: accentBg, border: `1px solid ${accentBorder}` }}
+            className="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"
+            style={{ background: pill.bg, border: `1px solid ${pill.border}` }}
           >
-            <Icon size={16} style={{ color: accent }} strokeWidth={2.5} />
+            <Icon size={17} style={{ color: pill.icon }} strokeWidth={2.8} />
           </div>
           <div>
-            <div className="text-[14.5px] font-semibold leading-tight" style={{ color: "var(--text)" }}>
+            <div className="text-[15px] font-semibold leading-tight" style={{ color: "#FFFFFF" }}>
               {label}
             </div>
-            <div className="text-[11.5px] mt-0.5 font-mono tracking-[0.04em]" style={{ color: "rgba(255,255,255,0.55)" }}>
+            <div
+              className="text-[12px] mt-0.5 font-mono"
+              style={{ letterSpacing: "0.04em", color: "#8E8E93" }}
+            >
               {items.length} {items.length === 1 ? "item" : "items"}
             </div>
           </div>
@@ -878,7 +892,7 @@ function CollapsibleScopeList({ kind, items }) {
         <ChevronDown
           size={17}
           style={{
-            color: "rgba(255,255,255,0.40)",
+            color: "#8E8E93",
             transform: open ? "rotate(180deg)" : "rotate(0deg)",
             transition: "transform 320ms cubic-bezier(0.16, 1, 0.3, 1)",
           }}
@@ -896,13 +910,13 @@ function CollapsibleScopeList({ kind, items }) {
               <div
                 key={l}
                 className="flex items-start gap-2.5 text-[13px]"
-                style={{ color: isInc ? "var(--text)" : "rgba(255,255,255,0.72)" }}
+                style={{ color: isInc ? "#FFFFFF" : "rgba(255,255,255,0.78)" }}
               >
                 <span
                   className="mt-0.5 w-4 h-4 rounded-full flex items-center justify-center shrink-0"
-                  style={{ background: accentBg, border: `1px solid ${accentBorder}` }}
+                  style={{ background: pill.bg, border: `1px solid ${pill.border}` }}
                 >
-                  <Icon size={10} style={{ color: accent }} strokeWidth={3} />
+                  <Icon size={10} style={{ color: pill.icon }} strokeWidth={3.2} />
                 </span>
                 <span className="leading-snug">{l}</span>
               </div>
