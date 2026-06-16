@@ -323,25 +323,22 @@ body::before {
 }
 .subgrade-card:active { transform: scale(0.995); }
 
-/* Animated conic-gradient border (slow rotation = "alive" / scanning) */
+/* Static gradient border (no rotation) */
 .subgrade-card::before {
     content: '';
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: conic-gradient(
-        from 0deg,
-        rgba(252,213,53,0.0) 0%,
-        rgba(252,213,53,0.55) 12%,
-        rgba(240,185,11,0.15) 25%,
-        rgba(252,213,53,0.0) 40%,
-        rgba(252,213,53,0.0) 60%,
-        rgba(240,185,11,0.30) 72%,
-        rgba(252,213,53,0.55) 85%,
-        rgba(252,213,53,0.0) 100%
+    background: linear-gradient(
+        135deg,
+        rgba(252,213,53,0.55) 0%,
+        rgba(240,185,11,0.20) 25%,
+        rgba(255,255,255,0.04) 50%,
+        rgba(240,185,11,0.20) 75%,
+        rgba(252,213,53,0.55) 100%
     );
-    animation: subgradeBorder 9s linear infinite;
     z-index: -1;
+    animation: none;
 }
 
 /* Ambient glow under the card */
@@ -357,9 +354,6 @@ body::before {
     pointer-events: none;
 }
 
-@keyframes subgradeBorder {
-    to { transform: rotate(360deg); }
-}
 @keyframes subgradePulse {
     0%, 100% { opacity: 0.45; transform: scale(1); }
     50% { opacity: 0.85; transform: scale(1.04); }
