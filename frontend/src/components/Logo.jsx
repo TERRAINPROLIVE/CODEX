@@ -1,7 +1,7 @@
 import React from "react";
 
 /**
- * BEDROCK brand mark — geological "core sample" cross-section.
+ * TERRAINPRO brand mark - geological "core sample" cross-section.
  * Reads as a tight diamond / drill-core with layered strata and a gold cap edge.
  * Designed to look great at 18px (header) and 64px (splash).
  */
@@ -58,7 +58,7 @@ export function Logo({ size = 22 }) {
       <LogoMark size={size + 6} />
       <div className="flex flex-col leading-none">
         <span className="font-display font-bold tracking-tight text-[17px] text-white">
-          BED<span style={{ color: "var(--gold-bright)" }}>R</span>OCK
+          TERRAIN<span style={{ color: "var(--bybit-yellow)" }}>PRO</span>
         </span>
         <span
           className="font-mono text-[8.5px] tracking-[0.25em] mt-1"

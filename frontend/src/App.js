@@ -1,7 +1,7 @@
 import React from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Layout from "@/components/Layout";
-import Dashboard from "@/pages/Dashboard";
+import MobileDashboard from "@/pages/MobileDashboard";
 import QuoteBuilder from "@/pages/QuoteBuilder";
 import Clients from "@/pages/Clients";
 import Jobs from "@/pages/Jobs";
@@ -15,7 +15,7 @@ function App() {
     <BrowserRouter>
       <Layout>
         <Routes>
-          <Route path="/" element={<Dashboard />} />
+          <Route path="/" element={<MobileDashboard />} />
           <Route path="/new-quote" element={<QuoteBuilder />} />
           <Route path="/quotes" element={<Pipeline />} />
           <Route path="/clients" element={<Clients />} />
